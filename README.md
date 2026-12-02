@@ -1,10 +1,11 @@
 # Hyperparameter Optimization for CNN on CIFAR-10
 
-This project explores hyperparameter optimization for a convolutional neural network (CNN) on the CIFAR-10 dataset using PyTorch and Optuna. The model is trained on a reduced version of the dataset (1K train, 300 validation) to test optimization efficiency.
+This project explores hyperparameter optimization for a convolutional neural network (CNN) on the CIFAR-10 dataset using PyTorch and Optuna. The hyperparameter search runs on a reduced version of the dataset (1K train, 300 validation) to test optimization efficiency; a separate baseline CNN is trained on the full training set.
 
 ## 🚀 Results
-- Achieved 78%+ validation accuracy in under 10 epochs
-- Reduced training time by over 40% using Optuna’s pruning mechanism
+- Baseline CNN (`Cfar10 CNN.ipynb`, 45,000 train / 5,000 validation images, Adam, 10 epochs): peak validation accuracy 77.8% at epoch 7
+- Optuna search (`cfar10 optuna tune hyperparameter.ipynb`, 1K train / 300 validation subset, 10 epochs per trial): 30 trials, 18 pruned early; best trial 58.3% validation accuracy on the subset
+- Pruning cut the search to 148 s, against an estimated ~256 s if all 30 trials had run to completion (about 42% less)
 
 ## 🔧 Technologies
 - PyTorch
@@ -12,9 +13,8 @@ This project explores hyperparameter optimization for a convolutional neural net
 - torchvision
 
 ## 📁 Structure
-- `cnn_model.py`: CNN architecture definition
-- `optuna_tuner.py`: Hyperparameter search and training loop
-- `run_experiment.ipynb`: Jupyter Notebook version of the training pipeline
+- `Cfar10 CNN.ipynb`: baseline CNN trained on the full CIFAR-10 training set
+- `cfar10 optuna tune hyperparameter.ipynb`: Optuna search over filters, dropout, linear width, optimizer and learning rate, then retraining of the best configuration
 
 ## 📊 Features
 - Dropout rate tuning
